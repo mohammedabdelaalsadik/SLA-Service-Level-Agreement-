@@ -1,0 +1,33 @@
+@SlaApiDemo_HostAddress = http://localhost:5256
+
+### List SLA plans
+GET {{SlaApiDemo_HostAddress}}/api/sla/plans
+Accept: application/json
+
+### Call a normal API using the default standard SLA tier
+GET {{SlaApiDemo_HostAddress}}/api/catalog
+Accept: application/json
+
+### Call a normal API using the premium SLA tier
+GET {{SlaApiDemo_HostAddress}}/api/orders/ORD-1001?delayMs=120
+Accept: application/json
+X-SLA-Tier: premium
+
+### Force a slow request to see X-SLA-Compliant: false
+GET {{SlaApiDemo_HostAddress}}/api/orders/ORD-1002?delayMs=900
+Accept: application/json
+X-SLA-Tier: critical
+
+### View measured SLA status
+GET {{SlaApiDemo_HostAddress}}/api/sla/status
+Accept: application/json
+
+### Record an incident
+POST {{SlaApiDemo_HostAddress}}/api/incidents
+Content-Type: application/json
+
+{
+  "service": "orders-api",
+  "severity": "major",
+  "description": "Elevated latency for critical tier customers"
+}
